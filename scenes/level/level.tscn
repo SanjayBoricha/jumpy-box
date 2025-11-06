@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://civc1psbg7itq"]
+
+[ext_resource type="PackedScene" uid="uid://c8gih54einvs6" path="res://scenes/column/column.tscn" id="1_h3e3j"]
+[ext_resource type="Script" uid="uid://cdr3yhloleg3o" path="res://scenes/level/level.gd" id="1_nbgty"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nbgty"]
+size = Vector2(6, 10)
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_nbgty")
+speed = null
+color = null
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_nbgty")
+
+[node name="TopColumn" parent="." instance=ExtResource("1_h3e3j")]
+position = Vector2(0, -35)
+
+[node name="BottomColumn" parent="." instance=ExtResource("1_h3e3j")]
+position = Vector2(0, 35)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -3.0
+offset_top = -5.0
+offset_right = 2.9796762
+offset_bottom = 5.0
+scale = Vector2(1.0033988, 1.0042694)
+color = Color(1, 0, 0, 0.5)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
